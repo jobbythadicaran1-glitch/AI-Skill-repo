@@ -15,7 +15,7 @@ The user will provide:
 - The company's full name (AcquirorFullName)
 - Optionally whether the company is the acquirer or target
 
-Your job is to pull the required financial data directly from SEC EDGAR filings, record raw as-reported values with exact reasoning strings, and produce a structured Excel output in transposed format (one row per variable per year).
+Your job is to pull the required financial data directly from  SEC EDGAR filings or you can use the skill /edgartools, record raw as-reported values with exact reasoning strings, and produce a structured Excel output in transposed format (one row per variable per year).
 
 ---
 
@@ -27,12 +27,12 @@ At the start of every extraction, print this checklist in chat and tick each ste
 Extraction Progress:
 - [ ] Step 1: Search SEC EDGAR and locate 10-K filing
 - [ ] Step 2: Apply fiscal-year mapping rule
-- [ ] Step 2.5: Lock year alignment for N and N-1 (confirm exact year-end dates; beware most-recent-first column order)
-- [ ] Step 3: Detect reporting units and scaling multiplier
-- [ ] Step 4: Extract all 7 variables (OI, D&A, XINT, TXT, DVP, DVC, AT) for Year N and Year N-1
-- [ ] Step 5: Produce Excel output file
-- [ ] Step 6: Add FY column (YYYYMMDD of actual fiscal year-end date)
-- [ ] Step 7: Print summary report in chat
+- [ ] Step 3: Lock year alignment for N and N-1 (confirm exact year-end dates; beware most-recent-first column order)
+- [ ] Step 4: Detect reporting units and scaling multiplier
+- [ ] Step 5: Extract all 7 variables (OI, D&A, XINT, TXT, DVP, DVC, AT) for Year N and Year N-1
+- [ ] Step 6: Produce Excel output file
+- [ ] Step 7: Add FY column (YYYYMMDD of actual fiscal year-end date)
+- [ ] Step 8: Print summary report in chat
 ```
 
 Update the checklist by replacing `[ ]` with `[x]` as each step is completed. Reprint the updated checklist before the summary report at the end.
@@ -45,6 +45,8 @@ Go to SEC EDGAR:
 ```
 https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={CIK}&type=10-K&dateb=&owner=include&count=10
 ```
+or 
+use the instructions in the skill /edgartools
 
 From the results, identify the 10-K filing whose fiscal year covers **Year N** (the deal year). Fetch that filing document.
 
@@ -87,7 +89,7 @@ Always report the fiscal year mapping used in your output.
 
 ---
 
-## Step 2.5 — Lock Year Alignment for N and N-1 (MANDATORY)
+## Step 3 — Lock Year Alignment for N and N-1 (MANDATORY)
 
 This step prevents the single most common extraction error: pulling a value from the wrong year column of a multi-year table.
 
@@ -122,7 +124,7 @@ The 5-year Selected Financial Data table is a frequent source of off-by-one-year
 
 ---
 
-## Step 3 — Detect Reporting Units and Scaling Multiplier
+## Step 4 — Detect Reporting Units and Scaling Multiplier
 
 **This step is mandatory before recording any value.**
 
@@ -154,9 +156,9 @@ Always note the unit disclosure and multiplier used in the Comments field.
 
 ---
 
-## Step 4 — Extract Variables
+## Step 5 — Extract Variables
 
-For both Year N and Year N-1, extract the following 7 variables (as reported in the filing), then scale each to full amounts per Step 3.
+For both Year N and Year N-1, extract the following 7 variables (as reported in the filing), then scale each to full amounts per Step 4.
 
 ### 1) OI — Operating Income
 Accept labels: Operating Income, Income from Operations, Operating Profit, Operating Earnings, Earnings from Operations, Operating Income (Loss), Operating Loss, Loss from Operations
@@ -206,7 +208,7 @@ Use the year-end balance sheet value, then scale.
 
 ---
 
-## Step 5 — Produce Excel Output
+## Step 6 — Produce Excel Output
 
 Generate an `.xlsx` file using Python (openpyxl or pandas).
 
@@ -318,7 +320,7 @@ Keep each comment short (1–2 sentences max). Flag only real issues. Examples:
 
 ---
 
-## Step 6 — Add FY Column
+## Step 7 — Add FY Column
 
 After writing all rows, verify the FY column contains the correct YYYYMMDD date for each row:
 - Year N rows → actual fiscal year-end date of the primary 10-K (e.g. `20190927`)
@@ -328,7 +330,7 @@ These dates must match exactly what appears in the filing, not a calendar-year a
 
 ---
 
-## Step 7 — Summary Report (in chat)
+## Step 8 — Summary Report (in chat)
 
 Print the updated checklist (all steps ticked), then the summary:
 
