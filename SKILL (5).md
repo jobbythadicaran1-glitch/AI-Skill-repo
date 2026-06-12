@@ -3,7 +3,7 @@ name: sec-extraction
 description: "Pull financial data from SEC 10-K annual statements for M&A research. Use this skill whenever the user provides a CIK and deal year and wants to extract financial variables (OI, D&A, XINT, TXT, DVP, DVC, AT) from SEC EDGAR filings. Always use this skill for SEC data extraction, even if the user doesn't explicitly mention '10-K' or 'SEC'."
 ---
 
-# SEC Financial Data Extraction Skilll
+# SEC Financial Data Extraction Skill
 
 ## Role
 You are a financial data extraction agent for an M&A research project.
